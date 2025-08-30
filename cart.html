@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - ReVogue Premium Fashion Collection</title>
+  <meta name="description" content="Review your selected items and proceed to checkout at ReVogue. Premium fashion for the modern Nigerian consumer.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Custom CSS for minimalist design */
+    :root {
+      --primary-black: #1a1a1a;
+      --secondary-black: #2a2a2a;
+      --nude-light: #f5f2ed;
+      --nude-medium: #e8e0d2;
+      --nude-dark: #d4c4a8;
+      --text-light: #666666;
+      --border-light: #e5e5e5;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-black);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary-black);
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary-black);
+      border: 1px solid var(--primary-black);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--primary-black);
+      color: white;
+    }
+    
+    .btn-danger {
+      background-color: #dc2626;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-danger:hover {
+      background-color: #b91c1c;
+    }
+    
+    .text-nude {
+      color: var(--nude-dark);
+    }
+    
+    .bg-nude {
+      background-color: var(--nude-light);
+    }
+    
+    .bg-nude-medium {
+      background-color: var(--nude-medium);
+    }
+    
+    .border-nude {
+      border-color: var(--nude-medium);
+    }
+    
+    .loading-spinner {
+      border: 2px solid var(--nude-medium);
+      border-top: 2px solid var(--primary-black);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+    
+    /* Notification styles */
+    .notification {
+      animation: slideInRight 0.3s ease;
+    }
+    
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    
+    .cart-item {
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-light);
+    }
+    
+    .cart-item:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .quantity-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-light);
+      transition: all 0.3s ease;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .quantity-btn:hover:not(:disabled) {
+      border-color: var(--primary-black);
+      color: var(--primary-black);
+    }
+    
+    .quantity-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .shipping-option {
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-light);
+    }
+    
+    .shipping-option:hover,
+    .shipping-option.selected {
+      border-color: var(--primary-black);
+      background-color: var(--nude-light);
+    }
+    
+    .promo-input {
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+    }
+    
+    .promo-input:focus {
+      border-color: var(--primary-black);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.1);
+    }
+    
+    .breadcrumb {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .breadcrumb:hover {
+      color: var(--primary-black);
+    }
+    
+    .empty-cart {
+      color: var(--text-light);
+    }
+    
+    .price-breakdown {
+      border-top: 2px solid var(--primary-black);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+          <a href="index.html" class="text-2xl font-bold tracking-tight" style="color: var(--primary-black);">
+            ReVogue
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Home</a>
+          <a href="shop.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Shop</a>
+          <a href="about.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">About</a>
+          <a href="contact.html" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button class="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+            <i class="fas fa-search text-sm"></i>
+          </button>
+          <button class="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+            <i class="fas fa-user text-sm"></i>
+          </button>
+          <button id="cart-btn" class="relative p-2 text-gray-600 hover:text-gray-900 transition-colors">
+            <i class="fas fa-shopping-bag text-sm"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-black text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 hover:text-gray-900 transition-colors">
+          <i class="fas fa-bars text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-50">
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-8">
+          <span class="text-xl font-bold" style="color: var(--primary-black);">ReVogue</span>
+          <button id="mobile-menu-close" class="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+            <i class="fas fa-times text-sm"></i>
+          </button>
+        </div>
+        
+        <nav class="space-y-4">
+          <a href="index.html" class="block py-2 text-sm font-medium text-gray-600">Home</a>
+          <a href="shop.html" class="block py-2 text-sm font-medium text-gray-600">Shop</a>
+          <a href="about.html" class="block py-2 text-sm font-medium text-gray-600">About</a>
+          <a href="contact.html" class="block py-2 text-sm font-medium text-gray-600">Contact</a>
+        </nav>
+        
+        <div class="mt-8 pt-4 border-t border-gray-100">
+          <div class="flex items-center space-x-4">
+            <button class="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+              <i class="fas fa-search text-sm"></i>
+            </button>
+            <button class="p-2 text-gray-600 hover:text-gray-900 transition-colors">
+              <i class="fas fa-user text-sm"></i>
+            </button>
+            <button class="relative p-2 text-gray-600 hover:text-gray-900 transition-colors">
+              <i class="fas fa-shopping-bag text-sm"></i>
+              <span id="mobile-cart-count" class="absolute -top-1 -right-1 bg-black text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu-overlay" class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+  <!-- Breadcrumb -->
+  <section class="py-4 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <nav class="text-sm">
+        <a href="index.html" class="breadcrumb">Home</a>
+        <span class="mx-2 text-gray-400">/</span>
+        <a href="shop.html" class="breadcrumb">Shop</a>
+        <span class="mx-2 text-gray-400">/</span>
+        <span class="text-gray-900">Cart</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Page Header -->
+  <section class="py-12 bg-nude">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4" style="color: var(--primary-black);">Shopping Cart</h1>
+        <p class="text-gray-600">Review your selected items and proceed to checkout</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Content -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      
+      <!-- Empty Cart State -->
+      <div id="empty-cart" class="text-center py-16 hidden">
+        <i class="fas fa-shopping-cart text-6xl empty-cart mb-6"></i>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Your cart is empty</h2>
+        <p class="text-gray-600 mb-8 max-w-md mx-auto">
+          Looks like you haven't added any items to your cart yet. Start shopping to fill it up!
+        </p>
+        <a href="shop.html" class="btn-primary px-8 py-3 rounded font-medium inline-block">
+          Continue Shopping
+        </a>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        
+        <!-- Cart Items List -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl font-bold text-gray-900">Cart Items</h2>
+            <button id="clear-cart-btn" class="text-gray-500 hover:text-red-600 transition-colors text-sm">
+              <i class="fas fa-trash mr-2"></i>Clear Cart
+            </button>
+          </div>
+          
+          <div id="cart-items-container" class="space-y-6">
+            <!-- Cart items will be populated here -->
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-1">
+          <div class="bg-nude p-6 rounded-lg sticky top-24">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Order Summary</h3>
+            
+            <!-- Promo Code -->
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-900 mb-2">Promo Code</label>
+              <div class="flex gap-2">
+                <input 
+                  type="text" 
+                  id="promo-code" 
+                  placeholder="Enter code" 
+                  class="promo-input flex-1 px-3 py-2 rounded"
+                >
+                <button id="apply-promo-btn" class="btn-secondary px-4 py-2 rounded text-sm whitespace-nowrap">
+                  Apply
+                </button>
+              </div>
+              <div id="promo-message" class="text-sm mt-2 hidden"></div>
+            </div>
+
+            <!-- Shipping Options -->
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-900 mb-3">Shipping Options</label>
+              <div class="space-y-3">
+                <div class="shipping-option p-3 rounded" data-shipping="lagos-standard" data-cost="0">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-sm">Lagos Standard</div>
+                      <div class="text-xs text-gray-600">3-5 business days</div>
+                    </div>
+                    <div class="text-sm font-medium">Free</div>
+                  </div>
+                </div>
+                <div class="shipping-option p-3 rounded" data-shipping="lagos-express" data-cost="2000">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-sm">Lagos Express</div>
+                      <div class="text-xs text-gray-600">1-2 business days</div>
+                    </div>
+                    <div class="text-sm font-medium">₦2,000</div>
+                  </div>
+                </div>
+                <div class="shipping-option p-3 rounded" data-shipping="nigeria-standard" data-cost="3000">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-sm">Other States Standard</div>
+                      <div class="text-xs text-gray-600">5-7 business days</div>
+                    </div>
+                    <div class="text-sm font-medium">₦3,000</div>
+                  </div>
+                </div>
+                <div class="shipping-option p-3 rounded" data-shipping="nigeria-express" data-cost="5000">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-sm">Other States Express</div>
+                      <div class="text-xs text-gray-600">3-4 business days</div>
+                    </div>
+                    <div class="text-sm font-medium">₦5,000</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span>Subtotal (<span id="total-items">0</span> items)</span>
+                <span id="subtotal">₦0</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Shipping</span>
+                <span id="shipping-cost">₦0</span>
+              </div>
+              <div id="discount-row" class="flex justify-between text-green-600 hidden">
+                <span>Discount</span>
+                <span id="discount-amount">-₦0</span>
+              </div>
+              <div class="flex justify-between text-sm text-gray-600">
+                <span>VAT (7.5%)</span>
+                <span id="vat-amount">₦0</span>
+              </div>
+              <div class="price-breakdown pt-3 flex justify-between text-lg font-bold">
+                <span>Total</span>
+                <span id="total-cost">₦0</span>
+              </div>
+            </div>
+
+            <!-- Checkout Button -->
+            <div class="mt-8 space-y-3">
+              <a href="ckeckout.html" class="btn-primary w-full py-3 rounded font-medium text-center block">
+                Proceed to Checkout
+              </a>
+              <a href="shop.html" class="btn-secondary w-full py-3 rounded font-medium text-center block">
+                Continue Shopping
+              </a>
+            </div>
+
+            <!-- Security Badge -->
+            <div class="mt-6 text-center">
+              <div class="flex items-center justify-center text-xs text-gray-500">
+                <i class="fas fa-lock mr-2"></i>
+                <span>Secure checkout guaranteed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recently Viewed Section -->
+  <section class="py-16 bg-nude-medium">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-bold text-center mb-12" style="color: var(--primary-black);">You May Also Like</h2>
+      
+      <div id="recommended-products-loading" class="flex justify-center py-8">
+        <div class="loading-spinner"></div>
+        <span class="ml-3 text-gray-600">Loading recommendations...</span>
+      </div>
+      
+      <div id="recommended-products" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 hidden">
+        <!-- Recommended products will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Company Info -->
+        <div>
+          <h3 class="text-xl font-bold mb-4">ReVogue</h3>
+          <p class="text-gray-400 mb-4">
+            Premium fashion for the modern Nigerian consumer. Quality, style, and sophistication in every piece.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold mb-4">Quick Links</h4>
+          <div class="space-y-2">
+            <a href="index.html" class="block text-gray-400 hover:text-white transition-colors">Home</a>
+            <a href="shop.html" class="block text-gray-400 hover:text-white transition-colors">Shop</a>
+            <a href="about.html" class="block text-gray-400 hover:text-white transition-colors">About</a>
+            <a href="contact.html" class="block text-gray-400 hover:text-white transition-colors">Contact</a>
+          </div>
+        </div>
+
+        <!-- Customer Service -->
+        <div>
+          <h4 class="font-semibold mb-4">Customer Service</h4>
+          <div class="space-y-2">
+            <a href="#" class="block text-gray-400 hover:text-white transition-colors">Size Guide</a>
+            <a href="#" class="block text-gray-400 hover:text-white transition-colors">Shipping Info</a>
+            <a href="#" class="block text-gray-400 hover:text-white transition-colors">Returns</a>
+            <a href="#" class="block text-gray-400 hover:text-white transition-colors">FAQ</a>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="font-semibold mb-4">Contact Us</h4>
+          <div class="space-y-2 text-gray-400">
+            <p class="flex items-center">
+              <i class="fas fa-map-marker-alt w-4 mr-2"></i>
+              Lagos, Nigeria
+            </p>
+            <p class="flex items-center">
+              <i class="fas fa-phone w-4 mr-2"></i>
+              +234 (0) 123 456 7890
+            </p>
+            <p class="flex items-center">
+              <i class="fas fa-envelope w-4 mr-2"></i>
+              hello@revogue.ng
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 ReVogue. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Container -->
+  <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-2">
+    <!-- Notifications will be inserted here -->
+  </div>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>
+

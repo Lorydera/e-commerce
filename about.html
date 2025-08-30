@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReVogue Store</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="main-container flex items-center justify-between p-4">
+      <!-- Logo section -->
+      <div class="logo text-3xl font-bold text-blue-600">
+        <h1>ReVogue</h1> 
+      </div>
+
+      <!-- Desktop menu section -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="index.html" class="hover:text-blue-600 transition-colors">Home</a>
+        <a href="shop.html" class="hover:text-blue-600 transition-colors">Shop</a>
+        <a href="about.html" class="hover:text-blue-600 transition-colors">About</a>
+        <a href="contact.html" class="hover:text-blue-600 transition-colors">Contact</a>
+      </nav>
+      
+      <!-- Mobile menu -->
+      <nav id="mobile-menu" class="hidden absolute bg-white top-full left-0 right-0 py-4 px-6 space-y-4 shadow-lg">
+        <a href="#" class="block py-2 hover:text-blue-600 transition-colors">Home</a>
+        <a href="#categories" class="block py-2 hover:text-blue-600 transition-colors">Shop</a>
+        <a href="#" class="block py-2 hover:text-blue-600 transition-colors">About</a>
+        <a href="#" class="block py-2 hover:text-blue-600 transition-colors">Contact</a>
+      </nav>
+
+      <!-- User actions section -->
+      <div class="user-action flex items-center space-x-2">
+        <!-- Desktop search section -->
+        <div class="hidden md:flex items-center">
+          <input 
+            id="desktop-search" 
+            class="px-4 py-2 border rounded-l-lg focus:outline-none focus:border-blue-500" 
+            type="text" 
+            placeholder="Search products..."
+          >
+          <button 
+            onclick="performSearch()" 
+            class="px-4 py-2 bg-blue-500 text-white rounded-r-lg hover:bg-blue-600 transition-colors"
+          > 
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <!-- Mobile search icon -->
+        <button 
+          id="mobile-search-btn"
+          class="block md:hidden px-3 py-2 border rounded hover:bg-gray-100 transition-colors" 
+          title="Search"
+        >
+          <i class="fas fa-search"></i>
+        </button>
+
+        <!-- Account button -->
+        <button title="Account" class="px-3 py-2 border rounded hover:bg-gray-100 transition-colors"> 
+          <i class="far fa-user"></i>
+        </button>
+
+        <!-- Shopping Cart button -->
+        <button 
+          title="Shopping Cart" 
+          class="px-3 py-2 border rounded hover:bg-gray-100 transition-colors relative" 
+          onclick="showCart()"
+        >
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile menu toggle -->
+        <button 
+          id="hamburger-btn" 
+          title="Menu" 
+          class="md:hidden px-3 py-2 border rounded hover:bg-gray-100 transition-colors"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile search bar -->
+    <div id="mobile-search" class="hidden bg-gray-50 px-4 pb-4">
+      <div class="flex">
+        <input 
+          id="mobile-search-input" 
+          class="flex-1 px-4 py-2 border rounded-l-lg focus:outline-none focus:border-blue-500" 
+          type="text" 
+          placeholder="Search products..."
+        >
+        <button 
+          onclick="performSearch()" 
+          class="px-4 py-2 bg-blue-500 text-white rounded-r-lg hover:bg-blue-600 transition-colors"
+        >
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+
+
+
+
+
+
+
+    <!-- Footer -->
+  <footer class="bg-gray-800 text-white pt-12 pb-6">
+    <div class="main-container">
+      <!-- Main footer content -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        
+        <!-- Company Info -->
+        <div>
+          <h3 class="text-xl font-bold mb-4">ReVogue</h3>
+          <p class="text-gray-300 mb-4">Your trusted beauty and lifestyle destination. Discover premium skincare, makeup, and accessories.</p>
+          <p class="text-gray-300">📍 Lagos, Nigeria</p>
+        </div>
+        
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#categories" class="text-gray-300 hover:text-white transition-colors">Shop Categories</a></li>
+            <li><a href="#products" class="text-gray-300 hover:text-white transition-colors">Featured Products</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+        
+        <!-- Customer Service -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Shipping Info</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Return Policy</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Size Guide</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact & Social -->
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+          <div class="space-y-3">
+            <p class="text-gray-300">
+              <i class="fas fa-phone mr-2"></i>
+              +234 (0) 123 456 789
+            </p>
+            <p class="text-gray-300">
+              <i class="fas fa-envelope mr-2"></i>
+              hello@revogue.com
+            </p>
+            <p class="text-gray-300">
+              <i class="fas fa-clock mr-2"></i>
+              Mon - Sat: 9AM - 6PM
+            </p>
+          </div>
+          
+          <!-- Social Media Links -->
+          <div class="flex space-x-4 mt-6">
+            <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors text-xl" title="Facebook">
+              <i class="fab fa-facebook"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-pink-400 transition-colors text-xl" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-blue-300 transition-colors text-xl" title="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-green-400 transition-colors text-xl" title="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-red-400 transition-colors text-xl" title="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Newsletter Signup -->
+      <div class="border-t border-gray-700 pt-8 mb-8">
+        <div class="text-center md:text-left md:flex md:items-center md:justify-between">
+          <div class="mb-4 md:mb-0">
+            <h4 class="text-lg font-semibold mb-2">Subscribe to Our Newsletter</h4>
+            <p class="text-gray-300">Get the latest beauty tips and exclusive offers.</p>
+          </div>
+          <div class="flex max-w-md mx-auto md:mx-0">
+            <input 
+              type="email" 
+              placeholder="Enter your email" 
+              class="flex-1 px-4 py-2 text-black rounded-l-lg border-none outline-none"
+              id="newsletter-email"
+            >
+            <button 
+              onclick="subscribeNewsletter()" 
+              class="bg-blue-500 hover:bg-blue-600 px-6 py-2 rounded-r-lg transition-colors"
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bottom footer -->
+      <div class="border-t border-gray-700 pt-6 text-center md:flex md:justify-between md:items-center">
+        <p class="text-gray-300 mb-4 md:mb-0">
+          &copy; 2025 ReVogue. All rights reserved.
+        </p>
+        <div class="flex justify-center space-x-6">
+          <a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="text-gray-300 hover:text-white transition-colors">Terms</a>
+          <a href="#" class="text-gray-300 hover:text-white transition-colors">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+
+    <!-- custom javascript -->
+      <script src="js/main.js"></script>
+</body>
+</html>
